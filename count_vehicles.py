@@ -1,11 +1,17 @@
+import argparse
+
 import cv2
 from ultralytics import YOLO
 
+parser = argparse.ArgumentParser(description="Count vehicles crossing a line in a video.")
+parser.add_argument("video", nargs="?", default="road.webm", help="Path to a video file")
+args = parser.parse_args()
+
 model = YOLO("yolo11n.pt")
-video = cv2.VideoCapture("road.webm")
+video = cv2.VideoCapture(args.video)
 
 if not video.isOpened():
-    raise RuntimeError("Could not open road.webm. Check its location.")
+    raise RuntimeError(f"Could not open video: {args.video}")
 
 # Position of the horizontal counting line as a fraction of frame height.
 line_position = 0.5
